@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoFirst — Stop planning. Start doing.</title>
+  <meta name="description" content="You've tried every to-do app. GoFirst isn't a to-do app. It's a system built around the only thing that actually matters: doing what you said you'd do." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0f1115;
+      --bg-elev:  #171a21;
+      --surface:  #1c2029;
+      --surface2: #242834;
+      --border:   #2a2f3a;
+      --text:     #e7e9ee;
+      --dim:      #8a909c;
+      --faint:    #5a5f6a;
+      --white:    #ffffff;
+      --success:  #10b981;
+      --warn:     #f59e0b;
+      --radius:   14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 60px;
+      background: rgba(15, 17, 21, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .nav-logo svg { height: 22px; width: auto; display: block; }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--bg);
+      border: none;
+      border-radius: 100px;
+      padding: 9px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity .15s;
+    }
+    .nav-cta:hover { opacity: .85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      align-items: center;
+      padding: 100px 64px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-copy { max-width: 520px; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 28px;
+    }
+    .eyebrow-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 5vw, 62px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--dim);
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--dim);
+      margin-bottom: 40px;
+      max-width: 420px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      color: var(--bg);
+      border: none;
+      border-radius: 100px;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity .15s, transform .15s;
+    }
+    .btn-primary:hover { opacity: .9; transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--dim);
+      border: none;
+      padding: 14px 4px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .btn-secondary:hover { color: var(--text); }
+
+    .hero-note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--faint);
+    }
+
+    /* ── PHONE MOCKUP ── */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .phone-wrap {
+      position: relative;
+    }
+
+    .phone-glow {
+      position: absolute;
+      inset: -60px;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .phone {
+      width: 280px;
+      border-radius: 44px;
+      background: #0a0c10;
+      border: 2px solid rgba(255,255,255,0.12);
+      overflow: hidden;
+      box-shadow:
+        0 40px 120px rgba(0,0,0,0.7),
+        0 0 0 1px rgba(255,255,255,0.04) inset;
+      position: relative;
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 26px;
+      background: #0a0c10;
+      border-radius: 20px;
+      z-index: 10;
+      border: 2px solid rgba(255,255,255,0.06);
+    }
+
+    .phone-screen {
+      padding: 52px 0 0;
+      background: #0f1115;
+    }
+
+    .phone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px 12px;
+    }
+    .phone-header svg { height: 14px; width: auto; }
+    .phone-header-btn {
+      background: rgba(255,255,255,0.08);
+      border-radius: 100px;
+      padding: 5px 10px;
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .phone-date {
+      text-align: center;
+      padding: 4px 0 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .phone-date-label { font-size: 9px; font-weight: 600; letter-spacing: .1em; color: rgba(255,255,255,0.35); text-transform: uppercase; }
+    .phone-date-val { font-size: 20px; font-weight: 700; color: var(--white); }
+
+    .phone-body { padding: 12px; }
+
+    .phone-exec-card {
+      background: #1c2029;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .exec-ring {
+      width: 40px; height: 40px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .exec-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .exec-ring-pct {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .exec-info { flex: 1; }
+    .exec-label { font-size: 11px; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+    .exec-sub { font-size: 9px; color: rgba(255,255,255,0.4); }
+
+    .phone-section-label {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin: 8px 0 6px 2px;
+    }
+
+    .phone-task {
+      background: #1c2029;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .task-check {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      flex-shrink: 0;
+    }
+    .task-check.done {
+      background: var(--success);
+      border-color: var(--success);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .task-text { font-size: 11px; font-weight: 500; color: var(--white); }
+    .task-text.done { color: rgba(255,255,255,0.35); text-decoration: line-through; }
+    .task-recur { font-size: 8px; color: rgba(255,255,255,0.3); margin-top: 2px; }
+
+    .phone-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 12px 0 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin-top: 8px;
+    }
+    .phone-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      opacity: .35;
+    }
+    .phone-nav-item.active { opacity: 1; }
+    .phone-nav-item svg { width: 18px; height: 18px; }
+    .phone-nav-label { font-size: 8px; font-weight: 600; }
+
+    /* ── FEATURE STRIP ── */
+    .strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 0 64px;
+      overflow: hidden;
+    }
+    .strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+    }
+    .strip-item {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 24px;
+      border-right: 1px solid var(--border);
+    }
+    .strip-item:last-child { border-right: none; }
+    .strip-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .strip-icon svg { width: 18px; height: 18px; color: var(--white); }
+    .strip-label { font-size: 13px; font-weight: 600; color: var(--text); }
+    .strip-sub { font-size: 12px; color: var(--dim); margin-top: 2px; }
+
+    /* ── SECTIONS ── */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 64px;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--dim);
+      max-width: 520px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+
+    .how-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: border-color .2s;
+    }
+    .how-card:hover { border-color: rgba(255,255,255,0.15); }
+
+    .how-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--faint);
+      margin-bottom: 20px;
+    }
+
+    .how-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .how-icon svg { width: 22px; height: 22px; }
+
+    .how-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .how-body {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--dim);
+    }
+
+    /* ── METRICS SECTION ── */
+    .metrics-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .metrics-visual {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      overflow: hidden;
+    }
+
+    .metrics-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .metrics-label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+    .metrics-period {
+      background: var(--surface2);
+      border-radius: 100px;
+      padding: 4px 10px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--dim);
+    }
+
+    .big-ring {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0 12px;
+    }
+
+    /* Conic-gradient ring — same technique as the app */
+    .analytics-ring-wrap {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: conic-gradient(var(--surface2) 0deg, var(--surface2) 0deg);
+      flex-shrink: 0;
+    }
+    .analytics-ring-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border-radius: 50%;
+      background: var(--bg-elev);
+    }
+    .analytics-ring-inner {
+      position: relative;
+      text-align: center;
+    }
+    .big-ring-pct { font-size: 36px; font-weight: 800; color: var(--white); line-height: 1; }
+    .big-ring-sub { font-size: 11px; color: var(--dim); margin-top: 4px; }
+
+    .metrics-cats {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .cat-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cat-name { font-size: 12px; font-weight: 600; color: var(--text); width: 70px; flex-shrink: 0; }
+    .cat-bar-wrap { flex: 1; height: 6px; background: var(--surface2); border-radius: 100px; overflow: hidden; }
+    .cat-bar { height: 100%; background: var(--success); border-radius: 100px; width: 0%; }
+    .cat-pct { font-size: 11px; font-weight: 600; color: var(--dim); width: 34px; text-align: right; }
+
+    /* ── FRIENDS ── */
+    .friends-visual {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .friend-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: var(--surface);
+      margin-bottom: 6px;
+    }
+
+    .friend-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface2);
+    }
+
+    .friend-info { flex: 1; }
+    .friend-name { font-size: 13px; font-weight: 600; color: var(--white); }
+    .friend-streak { font-size: 11px; color: var(--dim); margin-top: 2px; }
+
+    .friend-ring-wrap {
+      position: relative;
+      width: 44px; height: 44px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .friend-ring-wrap svg { position: absolute; }
+    .friend-ring-pct {
+      position: relative;
+      font-size: 9px; font-weight: 700; color: var(--white);
+    }
+
+    .friends-dm-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 4px;
+    }
+
+    .friends-dm-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .friends-dm-name { font-size: 12px; font-weight: 600; color: var(--white); flex: 1; }
+    .friends-dm-badge {
+      background: var(--surface2);
+      border-radius: 100px;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--dim);
+    }
+
+    .friends-dm-bubble {
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 8px 11px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+      max-width: 90%;
+    }
+    .friends-dm-bubble:last-child { margin-bottom: 0; }
+    .friends-dm-bubble.coach {
+      background: var(--surface);
+      color: var(--text);
+      border-bottom-left-radius: 3px;
+    }
+    .friends-dm-bubble.user {
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      border-bottom-right-radius: 3px;
+      margin-left: auto;
+    }
+
+    /* ── COACHING ── */
+    .coaching-banner {
+      background: linear-gradient(135deg, #171a21 0%, #1c2029 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 56px 64px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .coaching-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 20px;
+    }
+
+    .coaching-heading {
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .coaching-body {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--dim);
+      max-width: 460px;
+    }
+
+    .coaching-features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .coaching-feat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .coaching-feat svg { width: 16px; height: 16px; color: var(--success); flex-shrink: 0; }
+
+    .coaching-chat {
+      flex-shrink: 0;
+      width: 300px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+
+    .chat-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255,255,255,0.12);
+    }
+
+    .chat-header-info { flex: 1; }
+    .chat-header-name { font-size: 13px; font-weight: 600; color: var(--white); }
+    .chat-header-status { font-size: 11px; color: var(--success); display: flex; align-items: center; gap: 4px; }
+    .status-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--success); }
+
+    .chat-messages {
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-msg {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .chat-msg.coach { align-items: flex-start; }
+    .chat-msg.user { align-items: flex-end; }
+
+    .chat-bubble {
+      max-width: 220px;
+      padding: 9px 13px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .chat-msg.coach .chat-bubble {
+      background: var(--surface);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-msg.user .chat-bubble {
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-time { font-size: 10px; color: var(--faint); }
+
+    .chat-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+
+    .chat-input-mock {
+      flex: 1;
+      background: var(--surface);
+      border-radius: 100px;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: var(--faint);
+    }
+
+    .chat-send {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .chat-send svg { width: 13px; height: 13px; color: var(--bg); }
+
+    /* ── FOOTER CTA ── */
+    .footer-cta {
+      text-align: center;
+      padding: 100px 64px 80px;
+    }
+
+    .footer-cta h2 {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .footer-cta p {
+      font-size: 18px;
+      color: var(--dim);
+      margin-bottom: 40px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    footer svg { height: 18px; }
+    .footer-copy { font-size: 13px; color: var(--faint); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 90px 24px 60px;
+        gap: 56px;
+        text-align: center;
+      }
+      .hero-copy { max-width: 100%; }
+      .hero-sub { max-width: 100%; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { order: -1; }
+      .phone { width: 240px; }
+
+      /* Strip */
+      .strip { padding: 0; }
+      .strip-inner { flex-direction: column; }
+      .strip-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        justify-content: center;
+        text-align: center;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 24px;
+      }
+      .strip-item:last-child { border-bottom: none; }
+
+      /* Section headings */
+      section { padding: 64px 24px; text-align: center; }
+      .section-sub { max-width: 100%; margin: 0 auto; }
+
+      /* How-it-works cards */
+      .how-grid { grid-template-columns: 1fr; gap: 16px; }
+      .how-card { text-align: center; }
+      .how-icon { margin: 0 auto 20px; }
+
+      /* Metrics */
+      .metrics-split { grid-template-columns: 1fr; gap: 40px; }
+      .metrics-split > div:first-child { text-align: center; }
+      .metrics-split .section-sub { margin: 0 auto; }
+
+      /* Friends */
+      .friends-visual { margin-top: 8px; }
+
+      /* Coaching */
+      .coaching-banner {
+        grid-template-columns: 1fr;
+        padding: 36px 28px;
+        text-align: center;
+      }
+      .coaching-tag { margin: 0 auto 20px; }
+      .coaching-body { margin: 0 auto; text-align: left; }
+      .coaching-features { align-items: flex-start; text-align: left; }
+      .coaching-feat { text-align: left; }
+      .coaching-chat {
+        width: 100%;
+        max-width: 340px;
+        margin: 24px auto 0;
+        text-align: left;
+      }
+      .chat-bubble { text-align: left; }
+
+      /* Footer */
+      .footer-cta { padding: 64px 24px; }
+      footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">
+    <svg viewBox="0 0 757.6 254.59" xmlns="http://www.w3.org/2000/svg" fill="white">
+      <polygon points="0 253.93 134.02 253.93 204.56 84.64 70.54 84.64 0 253.93"/>
+      <polygon points="171.62 253.93 305.64 253.93 376.18 84.64 242.16 84.64 171.62 253.93"/>
+      <polygon points="345.8 254.59 479.82 254.59 550.36 85.3 416.34 85.3 345.8 254.59"/>
+      <polygon points="553.04 169.29 687.06 169.29 757.6 0 623.58 0 553.04 169.29"/>
+    </svg>
+  </a>
+  <a href="https://gofirst.up.railway.app" class="nav-cta">Get Started Free</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-copy">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-dot"></span>
+      Free to download
+    </div>
+
+    <h1>Stop planning.<br><em>Start doing.</em></h1>
+
+    <p class="hero-sub">You've set the goals. You've made the lists. You've downloaded the apps. The problem was never knowing what to do. It was actually doing it. GoFirst is the system that closes that gap.</p>
+
+    <div class="hero-actions">
+      <a href="https://gofirst.up.railway.app" class="btn-primary">
+        Get Started Free
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a href="#how-it-works" class="btn-secondary">See how it works</a>
+    </div>
+
+  </div>
+
+  <!-- Phone Mockup -->
+  <div class="hero-visual">
+    <div class="phone-wrap">
+      <div class="phone-glow"></div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+
+          <div class="phone-header">
+            <svg viewBox="0 0 757.6 254.59" fill="white">
+              <polygon points="0 253.93 134.02 253.93 204.56 84.64 70.54 84.64 0 253.93"/>
+              <polygon points="171.62 253.93 305.64 253.93 376.18 84.64 242.16 84.64 171.62 253.93"/>
+              <polygon points="345.8 254.59 479.82 254.59 550.36 85.3 416.34 85.3 345.8 254.59"/>
+              <polygon points="553.04 169.29 687.06 169.29 757.6 0 623.58 0 553.04 169.29"/>
+            </svg>
+            <div class="phone-header-btn">+ New task</div>
+          </div>
+
+          <div class="phone-date">
+            <div class="phone-date-label">Today</div>
+            <div class="phone-date-val">May 6</div>
+          </div>
+
+          <div class="phone-body">
+            <div class="phone-exec-card">
+              <div class="exec-ring">
+                <svg viewBox="0 0 40 40">
+                  <circle cx="20" cy="20" r="15" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3.5"/>
+                  <circle cx="20" cy="20" r="15" fill="none" stroke="white" stroke-width="3.5"
+                    stroke-dasharray="94.25" stroke-dashoffset="28.27" stroke-linecap="round"/>
+                </svg>
+                <div class="exec-ring-pct">70%</div>
+              </div>
+              <div class="exec-info">
+                <div class="exec-label">Today's execution</div>
+                <div class="exec-sub">7 of 10 complete</div>
+              </div>
+            </div>
+
+            <div class="phone-section-label">Work</div>
+            <div class="phone-task">
+              <div class="task-check done">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div class="task-text done">Review Q2 report</div>
+              </div>
+            </div>
+            <div class="phone-task">
+              <div class="task-check done">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div class="task-text done">Team standup</div>
+                <div class="task-recur">Every weekday</div>
+              </div>
+            </div>
+
+            <div class="phone-section-label">Fitness</div>
+            <div class="phone-task">
+              <div class="task-check"></div>
+              <div>
+                <div class="task-text">Morning run</div>
+                <div class="task-recur">Every day</div>
+              </div>
+            </div>
+            <div class="phone-task">
+              <div class="task-check done">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div class="task-text done">Evening stretch</div>
+              </div>
+            </div>
+
+            <div class="phone-nav">
+              <div class="phone-nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <span class="phone-nav-label">Tasks</span>
+              </div>
+              <div class="phone-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span class="phone-nav-label">Analytics</span>
+              </div>
+              <div class="phone-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span class="phone-nav-label">Chat</span>
+              </div>
+              <div class="phone-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span class="phone-nav-label">Profile</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-item">
+      <div class="strip-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div>
+        <div class="strip-label">Not another to-do app</div>
+        <div class="strip-sub">A system with real structure and real accountability</div>
+      </div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
+      <div>
+        <div class="strip-label">See yourself clearly</div>
+        <div class="strip-sub">GoFirst doesn't gamify your life. It holds up a mirror.</div>
+      </div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      </div>
+      <div>
+        <div class="strip-label">Built for people who want more</div>
+        <div class="strip-sub">And are finally ready to stop settling for less</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="section-eyebrow">The system</div>
+  <h2 class="section-heading">Three things.<br>Most people only do one.</h2>
+  <p class="section-sub">Planning feels productive. Executing is hard. Analyzing yourself honestly is the hardest part of all. GoFirst forces all three.</p>
+
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-num">Plan.</div>
+      <div class="how-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <div class="how-title">Commit the night before</div>
+      <div class="how-body">Tomorrow's list gets built tonight, when you're thinking clearly and not reacting. Once you commit, it's locked. No morning rewrites, no lowering the bar because you're tired. You decided. Now you have to show up.</div>
+    </div>
+    <div class="how-card">
+      <div class="how-num">Execute.</div>
+      <div class="how-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <div class="how-title">Do what you said you'd do</div>
+      <div class="how-body">During the day, there's no negotiating with the list. You don't add easier tasks. You don't remove hard ones. You built it when you were honest with yourself. Now you just go. That's it. That's the whole thing.</div>
+    </div>
+    <div class="how-card">
+      <div class="how-num">Analyze.</div>
+      <div class="how-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
+      <div class="how-title">See yourself without the excuses</div>
+      <div class="how-body">Over time, your data tells a story you can't argue with. You follow through on work but blow off fitness. You're great with family but terrible with personal goals. That clarity is uncomfortable. It's also where real change starts.</div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section>
+  <div class="metrics-split">
+    <div>
+      <div class="section-eyebrow">Analyze</div>
+      <h2 class="section-heading">The data doesn't<br>care about your excuses.</h2>
+      <p class="section-sub">GoFirst doesn't gamify your life with points and badges. It just holds up a mirror. Your numbers tell you exactly where you're showing up and exactly where you're not.</p>
+      <br><br>
+      <p class="section-sub" style="font-size:15px;">Most people think they're more consistent than they are. GoFirst shows you the truth, by category, across any time period you choose.</p>
+    </div>
+    <div class="metrics-visual" id="metrics-visual">
+      <div class="metrics-header">
+        <span class="metrics-label">Execution Rate</span>
+        <span class="metrics-period">Last 30 days</span>
+      </div>
+      <div class="big-ring">
+        <div class="analytics-ring-wrap" id="landing-ring">
+          <div class="analytics-ring-inner">
+            <div class="big-ring-pct" id="landing-ring-pct">0%</div>
+            <div class="big-ring-sub">execution</div>
+          </div>
+        </div>
+      </div>
+      <div class="metrics-cats">
+        <div class="cat-row">
+          <div class="cat-name">Work</div>
+          <div class="cat-bar-wrap"><div class="cat-bar" id="bar-work" data-target="88"></div></div>
+          <div class="cat-pct" id="pct-work">0%</div>
+        </div>
+        <div class="cat-row">
+          <div class="cat-name">Fitness</div>
+          <div class="cat-bar-wrap"><div class="cat-bar" id="bar-fitness" data-target="72"></div></div>
+          <div class="cat-pct" id="pct-fitness">0%</div>
+        </div>
+        <div class="cat-row">
+          <div class="cat-name">Family</div>
+          <div class="cat-bar-wrap"><div class="cat-bar" id="bar-family" data-target="91"></div></div>
+          <div class="cat-pct" id="pct-family">0%</div>
+        </div>
+        <div class="cat-row">
+          <div class="cat-name">Personal</div>
+          <div class="cat-bar-wrap"><div class="cat-bar" id="bar-personal" data-target="55"></div></div>
+          <div class="cat-pct" id="pct-personal">0%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COACHING -->
+<section>
+  <div class="coaching-banner">
+    <div>
+      <div class="coaching-tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        For those who want more
+      </div>
+      <h3 class="coaching-heading">Need more accountability?<br>We got you.</h3>
+      <p class="coaching-body">Not a chatbot. Not an algorithm. A real person who sees your task list, watches your results, and checks in when you need it. The kind of accountability that's hard to fake your way out of.</p>
+      <div class="coaching-features">
+        <div class="coaching-feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          A real human sees your task list and your results, in real time
+        </div>
+        <div class="coaching-feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Message back and forth, right inside the app
+        </div>
+        <div class="coaching-feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          No AI, no bots. Someone who actually gives a damn
+        </div>
+      </div>
+    </div>
+    <div class="coaching-chat">
+      <div class="chat-header">
+        <img class="chat-avatar" src="coach-james.jpg" alt="James R." />
+        <div class="chat-header-info">
+          <div class="chat-header-name">James R., Your Coach</div>
+          <div class="chat-header-status"><span class="status-dot"></span> Active now</div>
+        </div>
+      </div>
+      <div class="chat-messages">
+        <div class="chat-msg coach">
+          <div class="chat-bubble">You've crushed work all week. Fitness keeps slipping though. What's getting in the way?</div>
+          <div class="chat-time">9:14 AM</div>
+        </div>
+        <div class="chat-msg user">
+          <div class="chat-bubble">Honestly just tired after work by the time I get to it</div>
+          <div class="chat-time">9:21 AM</div>
+        </div>
+        <div class="chat-msg coach">
+          <div class="chat-bubble">Let's move it to mornings then. I'll be watching tomorrow. No excuses.</div>
+          <div class="chat-time">9:23 AM</div>
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <div class="chat-input-mock">Message your coach...</div>
+        <div class="chat-send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRIENDS -->
+<section>
+  <div class="metrics-split">
+    <div>
+      <div class="section-eyebrow">Friends</div>
+      <h2 class="section-heading">Better with people<br>who get it.</h2>
+      <p class="section-sub">Add friends, see how they're doing, and message them without leaving the app. People you actually know, holding each other accountable.</p>
+      <br>
+      <p class="section-sub" style="font-size:15px;">When you can see that your friend showed up today and you didn't, that hits different than any notification ever could.</p>
+    </div>
+    <div class="friends-visual">
+      <!-- Friend rows -->
+      <div class="friend-row">
+        <img class="friend-avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Marcus K." />
+        <div class="friend-info">
+          <div class="friend-name">Marcus K.</div>
+          <div class="friend-streak">6 day streak</div>
+        </div>
+        <div class="friend-ring-wrap">
+          <svg viewBox="0 0 44 44" width="44" height="44">
+            <circle cx="22" cy="22" r="17" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="3"/>
+            <circle cx="22" cy="22" r="17" fill="none" stroke="#10b981" stroke-width="3"
+              stroke-dasharray="106.8" stroke-dashoffset="10.7" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+          </svg>
+          <div class="friend-ring-pct">90%</div>
+        </div>
+      </div>
+      <div class="friend-row">
+        <img class="friend-avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sara R." />
+        <div class="friend-info">
+          <div class="friend-name">Sara R.</div>
+          <div class="friend-streak">12 day streak</div>
+        </div>
+        <div class="friend-ring-wrap">
+          <svg viewBox="0 0 44 44" width="44" height="44">
+            <circle cx="22" cy="22" r="17" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="3"/>
+            <circle cx="22" cy="22" r="17" fill="none" stroke="#10b981" stroke-width="3"
+              stroke-dasharray="106.8" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+          </svg>
+          <div class="friend-ring-pct">100%</div>
+        </div>
+      </div>
+      <div class="friend-row">
+        <img class="friend-avatar" src="https://randomuser.me/api/portraits/men/67.jpg" alt="Jordan T." />
+        <div class="friend-info">
+          <div class="friend-name">Jordan T.</div>
+          <div class="friend-streak">2 day streak</div>
+        </div>
+        <div class="friend-ring-wrap">
+          <svg viewBox="0 0 44 44" width="44" height="44">
+            <circle cx="22" cy="22" r="17" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="3"/>
+            <circle cx="22" cy="22" r="17" fill="none" stroke="#f97316" stroke-width="3"
+              stroke-dasharray="106.8" stroke-dashoffset="43.8" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+          </svg>
+          <div class="friend-ring-pct">59%</div>
+        </div>
+      </div>
+      <!-- DM preview -->
+      <div class="friends-dm-preview">
+        <div class="friends-dm-header">
+          <img class="friend-avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Marcus K." style="width:28px;height:28px;" />
+          <div class="friends-dm-name">Marcus K.</div>
+          <div class="friends-dm-badge">Message</div>
+        </div>
+        <div class="friends-dm-bubble coach">"Bro your fitness dropped to 40% this week."</div>
+        <div class="friends-dm-bubble user">Yeah I know. Back at it tomorrow.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <h2>You already know<br>what you need to do.</h2>
+  <p>Now build the system that makes you actually do it. Free to start.</p>
+  <a href="https://gofirst.up.railway.app" class="btn-primary" style="font-size:17px; padding:16px 32px;">
+    Get Started Free
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </a>
+</div>
+
+<footer>
+  <svg viewBox="0 0 757.6 254.59" fill="rgba(255,255,255,0.25)">
+    <polygon points="0 253.93 134.02 253.93 204.56 84.64 70.54 84.64 0 253.93"/>
+    <polygon points="171.62 253.93 305.64 253.93 376.18 84.64 242.16 84.64 171.62 253.93"/>
+    <polygon points="345.8 254.59 479.82 254.59 550.36 85.3 416.34 85.3 345.8 254.59"/>
+    <polygon points="553.04 169.29 687.06 169.29 757.6 0 623.58 0 553.04 169.29"/>
+  </svg>
+  <div class="footer-copy">GoFirst &nbsp;·&nbsp; Free to download</div>
+</footer>
+
+<script>
+  (function () {
+    const RING_TARGET = 100;
+    const BARS = [
+      { bar: 'bar-work',     pct: 'pct-work',     target: 100 },
+      { bar: 'bar-fitness',  pct: 'pct-fitness',   target: 100 },
+      { bar: 'bar-family',   pct: 'pct-family',    target: 100 },
+      { bar: 'bar-personal', pct: 'pct-personal',  target: 100 },
+    ];
+
+    // Exact same thresholds as the app
+    function rateColor(r) {
+      if (r < 51) return '#ef4444';
+      if (r < 67) return '#f97316';
+      if (r < 80) return '#eab308';
+      return '#10b981';
+    }
+
+    function getProgress() {
+      const el = document.getElementById('metrics-visual');
+      if (!el) return 0;
+      const rect = el.getBoundingClientRect();
+      const vh   = window.innerHeight;
+      // 0 = section just entering from bottom; 1 = section top near top of viewport
+      const start = vh;
+      const end   = vh * 0.15;
+      return Math.max(0, Math.min(1, (start - rect.top) / (start - end)));
+    }
+
+    function update() {
+      const progress = getProgress();
+      const ring    = document.getElementById('landing-ring');
+      const ringPct = document.getElementById('landing-ring-pct');
+      if (!ring || !ringPct) return;
+
+      const cur = Math.round(RING_TARGET * progress);
+      ring.style.background =
+        `conic-gradient(${rateColor(cur)} ${cur * 3.6}deg, #242834 0deg)`;
+      ringPct.textContent = cur + '%';
+
+      BARS.forEach(({ bar, pct, target }) => {
+        const val = Math.round(target * progress);
+        document.getElementById(bar).style.width = val + '%';
+        document.getElementById(pct).textContent = val + '%';
+      });
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update(); // paint initial state on load
+  })();
+</script>
+</body>
+</html>
