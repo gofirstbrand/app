@@ -874,97 +874,6 @@
       .footer-cta { padding: 64px 24px; }
       footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
     }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-    @keyframes fadeInScale {
-      from { opacity: 0; transform: scale(0.96) translateY(20px); }
-      to   { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    /* Nav fade-in */
-    nav {
-      opacity: 0;
-      animation: fadeIn 0.6s ease 0.1s forwards;
-    }
-
-    /* Hero load stagger — left column */
-    .hero-eyebrow {
-      opacity: 0;
-      animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
-    }
-    .hero h1 {
-      opacity: 0;
-      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
-    }
-    .hero-sub {
-      opacity: 0;
-      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
-    }
-    .hero-actions {
-      opacity: 0;
-      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
-    }
-    .hero-note {
-      opacity: 0;
-      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
-    }
-
-    /* Hero load — right column phone slides up + fades */
-    .hero-visual {
-      opacity: 0;
-      animation: fadeInScale 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
-    }
-
-    /* Scroll-triggered reveal — base state */
-    .reveal {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Stagger children — works on parents tagged reveal-stagger */
-    .reveal-stagger > * {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
-    .reveal-stagger.is-visible > * {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0.05s; }
-    .reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 0.18s; }
-    .reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 0.31s; }
-    .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 0.44s; }
-
-    /* Respect reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      nav,
-      .hero-eyebrow, .hero h1, .hero-sub, .hero-actions, .hero-note, .hero-visual,
-      .reveal, .reveal-stagger > * {
-        opacity: 1 !important;
-        transform: none !important;
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-
   </style>
 </head>
 <body>
@@ -979,7 +888,7 @@
       <polygon points="553.04 169.29 687.06 169.29 757.6 0 623.58 0 553.04 169.29"/>
     </svg>
   </a>
-  <a href="https://gofirst.up.railway.app" class="nav-cta">Get Started Free</a>
+  <a href="https://gofirstbrand.com/download" class="nav-cta">Get Started Free</a>
 </nav>
 
 <!-- HERO -->
@@ -995,7 +904,7 @@
     <p class="hero-sub">You've set the goals. You've made the lists. You've downloaded the apps. The problem was never knowing what to do. It was actually doing it. GoFirst is the system that closes that gap.</p>
 
     <div class="hero-actions">
-      <a href="https://gofirst.up.railway.app" class="btn-primary">
+      <a href="https://gofirstbrand.com/download" class="btn-primary">
         Get Started Free
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
@@ -1106,7 +1015,7 @@
 
 <!-- STRIP -->
 <div class="strip">
-  <div class="strip-inner reveal-stagger">
+  <div class="strip-inner">
     <div class="strip-item">
       <div class="strip-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -1138,12 +1047,12 @@
 </div>
 
 <!-- HOW IT WORKS -->
-<section id="how-it-works" class="reveal">
+<section id="how-it-works">
   <div class="section-eyebrow">The system</div>
   <h2 class="section-heading">Three things.<br>Most people only do one.</h2>
   <p class="section-sub">Planning feels productive. Executing is hard. Analyzing yourself honestly is the hardest part of all. GoFirst forces all three.</p>
 
-  <div class="how-grid reveal-stagger">
+  <div class="how-grid">
     <div class="how-card">
       <div class="how-num">Plan.</div>
       <div class="how-icon">
@@ -1172,7 +1081,7 @@
 </section>
 
 <!-- METRICS -->
-<section class="reveal">
+<section>
   <div class="metrics-split">
     <div>
       <div class="section-eyebrow">Analyze</div>
@@ -1221,7 +1130,7 @@
 </section>
 
 <!-- COACHING -->
-<section class="reveal">
+<section>
   <div class="coaching-banner">
     <div>
       <div class="coaching-tag">
@@ -1278,7 +1187,7 @@
 </section>
 
 <!-- FRIENDS -->
-<section class="reveal">
+<section>
   <div class="metrics-split">
     <div>
       <div class="section-eyebrow">Friends</div>
@@ -1349,10 +1258,10 @@
 </section>
 
 <!-- FOOTER CTA -->
-<div class="footer-cta reveal">
+<div class="footer-cta">
   <h2>You already know<br>what you need to do.</h2>
   <p>Now build the system that makes you actually do it. Free to start.</p>
-  <a href="https://gofirst.up.railway.app" class="btn-primary" style="font-size:17px; padding:16px 32px;">
+  <a href="https://gofirstbrand.com/download" class="btn-primary" style="font-size:17px; padding:16px 32px;">
     Get Started Free
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
   </a>
@@ -1418,37 +1327,6 @@
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update, { passive: true });
     update(); // paint initial state on load
-  })();
-</script>
-
-<script>
-  (function () {
-    var supportsObserver = 'IntersectionObserver' in window;
-    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!supportsObserver || prefersReduced) {
-      // Old browser or user wants no motion — show everything
-      document.querySelectorAll('.reveal, .reveal-stagger').forEach(function (el) {
-        el.classList.add('is-visible');
-      });
-      return;
-    }
-
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -60px 0px'
-    });
-
-    document.querySelectorAll('.reveal, .reveal-stagger').forEach(function (el) {
-      observer.observe(el);
-    });
   })();
 </script>
 </body>
